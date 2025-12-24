@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reena Bikkineni - Data Analytics Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .contact-info a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .about {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+        }
+        
+        .skill-category li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skill-category li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        .project {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .project h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        
+        .project-date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .project ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .project li {
+            margin: 8px 0;
+        }
+        
+        .education-item, .cert-item {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .education-item h3, .cert-item h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .education-details, .cert-details {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .experience-item {
+            margin: 20px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .experience-item h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .experience-date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .experience-item ul {
+            margin-left: 20px;
+        }
+        
+        .experience-item li {
+            margin: 8px 0;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 40px;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            border: none;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #333;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>REENA BIKKINENI</h1>
+            <p>MS in Applied Analytics | Business Analyst</p>
+            <p>Turning Insights into Meaningful Outcomes</p>
+            <div class="contact-info">
+                <a href="tel:571-477-3090">571-477-3090</a>
+                <a href="mailto:reena.bikkineni@slu.edu">reena.bikkineni@slu.edu</a>
+                <a href="https://www.linkedin.com/in/reenabikkineni" target="_blank">LinkedIn</a>
+                <a href="https://github.com/reenabikkineni" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="about">
+            <h2>Profile</h2>
+            <p>I am a Masters in Analytics student with a business and counseling background, passionate about understanding people and turning insights into meaningful outcomes. Experienced in mentoring, communication, and teamwork, with a growing foundation in data interpretation and problem-solving. Actively learning Excel, Power BI, Python and SQL to build a strong foundation in analytics and data-driven decision-making.</p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <h3>Saint Louis University — St. Louis, MO</h3>
+                <p class="education-details"><strong>Master of Science in Analytics – Informatics</strong> | GPA: 3.8/4.0</p>
+                <p class="education-details">Expected May 2026</p>
+            </div>
+            
+            <div class="education-item">
+                <h3>Avinash College of Commerce - Hyderabad</h3>
+                <p class="education-details"><strong>Bachelor of Business Administration</strong> – Marketing and Finance | GPA: 3.7/4.0</p>
+                <p class="education-details">June 2024</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Counsellor Intern - Voice for Girl</h3>
+                <p class="experience-date">July 2023</p>
+                <ul>
+                    <li>Mentored adolescent girls to build confidence and decision-making skills</li>
+                    <li>Facilitated workshops on leadership and communication</li>
+                    <li>Collected and analyzed feedback data to identify engagement trends</li>
+                    <li>Supported program evaluation and session improvement</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            
+            <div class="project">
+                <h3>Consumer Behavior Analysis – Textile Sector</h3>
+                <p class="project-date">April 2024</p>
+                <ul>
+                    <li>Studied how advertising influences purchase decisions using survey data</li>
+                    <li>Summarized and visualized data trends using Excel</li>
+                    <li>Presented marketing insights and recommendations</li>
+                </ul>
+            </div>
+            
+            <div class="project">
+                <h3>Data Analytics Projects – Academic Coursework</h3>
+                <p class="project-date">Ongoing</p>
+                <ul>
+                    <li>Applied Python, SQL, and visualization tools to generate actionable insights from datasets</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li>Excel (Data Cleaning, Charts)</li>
+                        <li>Power BI</li>
+                        <li>SQL (Beginner)</li>
+                        <li>Python (Basic)</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Professional Skills</h3>
+                    <ul>
+                        <li>Communication</li>
+                        <li>Leadership</li>
+                        <li>Team Collaboration</li>
+                        <li>Mentorship</li>
+                        <li>Presentation</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Interests</h3>
+                    <ul>
+                        <li>Marketing Analytics</li>
+                        <li>Consumer Insights</li>
+                        <li>Data Visualization</li>
+                        <li>Operations Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Certifications</h2>
+            
+            <div class="cert-item">
+                <h3>Oracle Data Platform Foundation Associate</h3>
+                <p class="cert-details">October 2025</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>Siemens Mobility – Commercial Project Manager (Forage)</h3>
+                <p class="cert-details">October 2025</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>Tata iQ – GenAI Data Analytics (Forage)</h3>
+                <p class="cert-details">October 2025</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>AWS Educate – Cloud 101</h3>
+                <p class="cert-details">May 2025</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>Kaggle – Pandas</h3>
+                <p class="cert-details">December 2024</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>Bloomberg Suite (Finance Fundamentals, Market Concepts, ESG)</h3>
+                <p class="cert-details">April 2024</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>Financial Marketing – NISM</h3>
+                <p class="cert-details">December 2023</p>
+            </div>
+            
+            <div class="cert-item">
+                <h3>Stock Market Awareness – ESCI</h3>
+                <p class="cert-details">December 2023</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Let's Connect</h2>
+            <p>I'm actively seeking opportunities in data analytics, marketing analytics, and business intelligence. Let's discuss how I can contribute to your team!</p>
+            <a href="mailto:reena.bikkineni@slu.edu" class="cta-button">Get In Touch</a>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Reena Bikkineni. All rights reserved.</p>
+        <p>Based in St. Louis, Missouri | Open to opportunities nationwide</p>
+    </footer>
+</body>
+</html>
